@@ -1,54 +1,279 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forest to Frozen — Gizlilik Politikası / Privacy Policy</title>
+<title>Forest to Frozen</title>
+<meta name="description" content="Pick fruit in the forest, roll ice cream on a frozen pan, serve every order! A free casual game for Android.">
+<meta property="og:title" content="Forest to Frozen">
+<meta property="og:description" content="Pick fruit in the forest, roll ice cream on a frozen pan, serve every order!">
+<meta property="og:image" content="https://sabisay.github.io/feature.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.6; color: #1f2a30; background: #f7fbfc; }
-  h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
-  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #d5e3e8; padding-bottom: 0.3rem; }
-  .meta { color: #5b6b72; font-size: 0.9rem; }
-  ul { padding-left: 1.2rem; }
-  a { color: #1b6f8f; }
+  :root {
+    --bg: #f4fbf6;
+    --ink: #1f3328;
+    --muted: #55695d;
+    --card: #ffffff;
+    --forest: #3e9b4f;
+    --forest-dark: #2c7a3c;
+    --orange: #f39a2b;
+    --ice: #6cc3ea;
+    --line: #d9eadf;
+    --shadow: 0 10px 30px rgba(31, 51, 40, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12201a;
+      --ink: #eaf5ee;
+      --muted: #a8bdb0;
+      --card: #1b2d24;
+      --line: #2b4337;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Baloo 2", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .lang { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 700;
+    padding: 2px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--forest); color: #fff; }
+
+  .hero {
+    background: linear-gradient(160deg, #57b865 0%, #3e9b4f 45%, #6cc3ea 100%);
+    color: #fff; border-radius: 28px; padding: 40px 24px; margin-top: 4px;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .hero img.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.05; margin: 16px 0 8px; text-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  .hero p.tag { font-size: 1.25rem; margin: 0 0 22px; opacity: .95; }
+  .play {
+    display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--forest-dark);
+    font-weight: 800; font-size: 1.1rem; padding: 12px 22px; border-radius: 16px; text-decoration: none;
+    box-shadow: 0 6px 0 rgba(0,0,0,.15); transition: transform .12s;
+  }
+  .play:hover { transform: translateY(-2px); }
+  .play svg { width: 22px; height: 22px; }
+  .hero .note { font-size: .95rem; opacity: .9; margin-top: 12px; }
+  .hero .phones { display: flex; justify-content: center; gap: 12px; }
+  .hero .phones img { width: 46%; max-width: 210px; border-radius: 20px; box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+  .hero .phones img:last-child { margin-top: 36px; }
+
+  section { padding: 48px 0 8px; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 18px; text-align: center; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+  .card .emoji { font-size: 2rem; }
+  .card h3 { margin: 6px 0 4px; font-size: 1.3rem; }
+  .card p { margin: 0; color: var(--muted); }
+
+  .gallery {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px;
+  }
+  .gallery img {
+    width: 220px; flex: 0 0 auto; border-radius: 20px; scroll-snap-align: center; box-shadow: var(--shadow);
+  }
+
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  ul.features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  ul.features li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; font-weight: 600; }
+
+  .cta { text-align: center; padding: 56px 0 24px; }
+  .privacy-note { color: var(--muted); margin: 26px auto 12px; max-width: 520px; }
+  .secondary {
+    display: inline-block; padding: 9px 20px; border-radius: 14px; border: 2px solid var(--forest);
+    color: var(--forest); font-weight: 700; text-decoration: none;
+  }
+  .secondary:hover { background: var(--forest); color: #fff; }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 36px; color: var(--muted); font-size: .95rem; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 30px 18px; }
+    .hero .phones img { width: 42%; }
+    .steps { grid-template-columns: 1fr; }
+    ul.features { grid-template-columns: 1fr; }
+    .gallery img { width: 170px; }
+  }
 </style>
 </head>
 <body>
-<h1>Forest to Frozen</h1>
-<p class="meta">Son güncelleme / Last updated: 05.12.2026</p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.png" alt="">Forest to Frozen</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="tr">TR</button>
+    </div>
+  </header>
 
-<h2>Gizlilik Politikası (Türkçe)</h2>
-<p>Forest to Frozen ("Oyun") hesap istemez ve geliştirici olarak sizden kişisel veri toplamayız. Oyunda isteğe bağlı <strong>ödüllü reklamlar</strong> vardır: bir madalyayı erken açmak için reklam izlemeyi siz seçersiniz. Bu reklamlar Google'ın <strong>AdMob</strong> hizmetiyle gösterilir ve AdMob aşağıda açıklanan verileri işler.</p>
-<ul>
-  <li><strong>Cihazda saklanan veriler:</strong> Oyun ilerlemesi (bölüm, puan, açılan meyve, tarif ve temalar, envanter, reklamla açılan madalyalar) ve ayarlar (ses, müzik, titreşim) yalnızca cihazınızda saklanır. Bu veriler bize gönderilmez ve uygulama silindiğinde kaybolur.</li>
-  <li><strong>Reklamlar (Google AdMob):</strong> Oyun 5 yaş ve üzeri herkese uygundur ve çocukları da kapsar. Bu yüzden her reklam isteği Google'a <strong>çocuklara yönelik</strong> ve <strong>onay yaşının altında</strong> olarak işaretlenir. Reklamlar <strong>kişiselleştirilmez</strong>, yalnızca genel izleyiciye uygun (G) reklamlar gösterilir ve oyun <strong>Android reklam kimliğini toplamaz</strong> (izin uygulamadan kaldırılmıştır). Reklamı göstermek, ölçmek ve dolandırıcılığı önlemek için Google Mobile Ads SDK'sı yine de şu verileri işler: uygulamaya özel cihaz tanımlayıcısı (app set ID), <strong>IP adresi</strong> (genel konumu tahmin etmek için kullanılabilir), <strong>uygulama etkileşimleri</strong> (uygulama açılışı, dokunma, video izleme) ve <strong>tanılama bilgileri</strong> (açılış süresi, donma oranı, enerji kullanımı). Veriler aktarım sırasında şifrelenir (TLS). Google'ın bu verileri nasıl kullandığı: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> · Google Gizlilik Politikası: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-  <li><strong>Onay (AB/AEA, Birleşik Krallık, İsviçre):</strong> Reklamlar kişiselleştirilmediği ve kullanıcılar onay yaşının altında kabul edildiği için kişiselleştirilmiş reklam onayı istenmez. Google'ın gizlilik seçenekleri gerekirse <strong>Ayarlar → Gizlilik</strong> düğmesinden açılır.</li>
-  <li><strong>İnternet:</strong> Oyun internet olmadan oynanabilir. İnternet yalnızca reklamları yüklemek ve onay penceresi için kullanılır.</li>
-  <li><strong>Analitik:</strong> Oyuna bizim eklediğimiz bir analitik, takip veya çökme raporlama aracı yoktur. AdMob'un kendi ölçümleri yukarıda açıklanmıştır.</li>
-  <li><strong>Hesap ve satın alma:</strong> Hesap oluşturma, giriş veya uygulama içi satın alma yoktur.</li>
-  <li><strong>İzinler:</strong> Titreşim (dokunsal geri bildirim), internet ve ağ durumu (reklam yüklemek için). Reklam kimliği ve Android reklam ölçüm (Privacy Sandbox) izinleri uygulamadan kaldırılmıştır.</li>
-  <li><strong>Çocuklar:</strong> Oyun 5 yaş ve üzeri herkese uygundur ve Google Play Aileler politikasına uyar. Geliştirici olarak çocuklardan (ya da kimseden) kişisel veri toplamayız. Oyunda yalnızca Google Play Aileler programı için kendi sertifikasını vermiş Google AdMob kullanılır; reklamlar çocuklara yönelik işaretlenir, kişiselleştirilmez ve yaşa uygun içerikle sınırlıdır. Ebeveynler sorularını aşağıdaki adrese iletebilir.</li>
-  <li><strong>Veri sorumlusu:</strong> Forest to Frozen'ın bağımsız geliştiricisi (Türkiye); geliştirici adı Google Play mağaza sayfasında yazar. İletişim: senturksabriyenur@gmail.com. Reklam verilerini Google kendi gizlilik politikası kapsamında bağımsız veri sorumlusu olarak işler.</li>
-  <li><strong>Hukuki dayanak ve saklama:</strong> Reklam verileri ücretsiz oyunun reklamla finanse edilmesi ve dolandırıcılığın önlenmesi amacıyla meşru menfaate (GDPR m. 6/1-f, KVKK m. 5/2-f) dayanarak işlenir. Biz bu verileri saklamayız; Google'ın saklama süreleri Google Gizlilik Politikası'nda açıklanır.</li>
-  <li><strong>Haklarınız (GDPR / KVKK):</strong> Verilerinize erişme, düzeltme, silme, işlemeyi kısıtlama ve itiraz etme haklarınız vardır. Geliştirici olarak sizinle ilgili kişisel veri tutmadığımız için reklam verileriyle ilgili talepleri doğrudan Google'a iletebilirsiniz (<a href="https://myaccount.google.com/data-and-privacy">myaccount.google.com/data-and-privacy</a>); sorularınız için bize yazabilirsiniz. Ayrıca bulunduğunuz ülkedeki veri koruma otoritesine (Türkiye'de Kişisel Verileri Koruma Kurumu, AB'de ulusal denetim makamı) şikâyette bulunabilirsiniz.</li>
-</ul>
-<p>Bu politika değişirse güncel hali bu sayfada yayımlanır. Sorularınız için: <strong>senturksabriyenur@gmail.com</strong></p>
+  <div class="hero">
+    <div>
+      <img class="icon" src="icon.png" alt="Forest to Frozen icon">
+      <h1>Forest to Frozen</h1>
+      <p class="tag" data-en="Pick fruit in the forest, roll ice cream on a frozen pan, serve every order!"
+         data-tr="Ormanda meyve topla, soğuk tavada rulo dondurma yap, siparişleri yetiştir!"></p>
+      <a class="play" id="play-link" href="https://play.google.com/store/apps/details?id=com.sabisay.foresttofrozen" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .6.6 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.2 2.1C4.6 1.8 4 2.2 4 2.8z"/></svg>
+        <span data-en="Get it on Google Play" data-tr="Google Play'den indir"></span>
+      </a>
+      <p class="note" data-en="Free · Android · No in-app purchases" data-tr="Ücretsiz · Android · Uygulama içi satın alma yok"></p>
+    </div>
+    <div class="phones">
+      <img data-shot="01" alt="">
+      <img data-shot="06" alt="">
+    </div>
+  </div>
 
-<h2>Privacy Policy (English)</h2>
-<p>Forest to Frozen ("the Game") requires no account, and we as the developer do not collect personal data from you. The Game contains optional <strong>rewarded ads</strong>: you choose to watch an ad to unlock a medal early. These ads are served by Google <strong>AdMob</strong>, which processes the data described below.</p>
-<ul>
-  <li><strong>Data stored on your device:</strong> Game progress (level, score, unlocked fruits, recipes and themes, inventory, medals unlocked with ads) and settings (sound, music, vibration) are stored only on your device. This data is never sent to us and is removed when you uninstall the app.</li>
-  <li><strong>Ads (Google AdMob):</strong> The Game is suitable for everyone aged 5 and up, which includes children. Every ad request is therefore tagged to Google as <strong>child-directed</strong> and <strong>under the age of consent</strong>. Ads are <strong>not personalised</strong>, only general-audience (G) ads are shown, and the Game <strong>does not collect the Android advertising ID</strong> (the permission is removed from the app). To show and measure ads and to prevent fraud, the Google Mobile Ads SDK still processes: an app-scoped device identifier (app set ID), the <strong>IP address</strong> (which may be used to estimate general location), <strong>app interactions</strong> (app launches, taps, video views) and <strong>diagnostics</strong> (launch time, hang rate, energy usage). Data is encrypted in transit (TLS). How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> · Google Privacy Policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-  <li><strong>Consent (EU/EEA, UK, Switzerland):</strong> Because ads are not personalised and users are treated as under the age of consent, no consent for personalised ads is requested. If Google requires privacy options, they open from the <strong>Settings → Privacy</strong> button.</li>
-  <li><strong>Internet:</strong> The Game can be played offline. The internet is used only to load ads and the consent form.</li>
-  <li><strong>Analytics:</strong> We have not added any analytics, tracking or crash reporting tools. AdMob's own measurement is described above.</li>
-  <li><strong>Accounts and purchases:</strong> There are no accounts, sign-ins or in-app purchases.</li>
-  <li><strong>Permissions:</strong> Vibration (haptic feedback), internet and network state (to load ads). The advertising ID and Android ad-measurement (Privacy Sandbox) permissions are removed from the app.</li>
-  <li><strong>Children:</strong> The Game is suitable for everyone aged 5 and up and follows the Google Play Families policy. We as the developer do not collect personal data from children (or anyone). The only ad SDK is Google AdMob, which is self-certified for the Google Play Families program; ads are tagged child-directed, are not personalised and are limited to age-appropriate content. Parents can send questions to the address below.</li>
-  <li><strong>Data controller:</strong> the independent developer of Forest to Frozen (Türkiye); the developer name is shown on the Google Play store page. Contact: senturksabriyenur@gmail.com. Google processes ad data as an independent controller under its own privacy policy.</li>
-  <li><strong>Legal basis and retention:</strong> Ad data is processed on the basis of legitimate interest (GDPR Art. 6(1)(f), Turkish KVKK Art. 5(2)(f)): funding a free game with ads and preventing fraud. We do not store this data; Google's retention periods are described in the Google Privacy Policy.</li>
-  <li><strong>Your rights (GDPR / KVKK):</strong> You have the right to access, rectify, erase, restrict and object to the processing of your data. As we hold no personal data about you, requests about ad data can go straight to Google (<a href="https://myaccount.google.com/data-and-privacy">myaccount.google.com/data-and-privacy</a>); you can also write to us with any question. You may lodge a complaint with your local data protection authority (in Türkiye the Personal Data Protection Authority, in the EU your national supervisory authority).</li>
-</ul>
-<p>If this policy changes, the updated version will be published on this page. Contact: <strong>senturksabriyenur@gmail.com</strong></p>
+  <section>
+    <h2 data-en="Two stages in every level" data-tr="Her bölümde iki aşama"></h2>
+    <div class="steps">
+      <div class="card">
+        <div class="emoji">🍎</div>
+        <h3 data-en="Pick" data-tr="Topla"></h3>
+        <p data-en="Drive your fruit cart down the forest road, fill the pools to open the gates and dodge the obstacles."
+           data-tr="Sepetli arabanla orman yolunda ilerle, havuzları doldurup kapıları aç, engellerden kaç."></p>
+      </div>
+      <div class="card">
+        <div class="emoji">🍦</div>
+        <h3 data-en="Roll" data-tr="Dondur"></h3>
+        <p data-en="Chop the fruit on the frozen pan, add cream, spread and freeze it, then cut it into rolls."
+           data-tr="Meyveyi soğuk tavada doğra, kremayı ekle, yay ve dondur, sonra rulolara ayır."></p>
+      </div>
+      <div class="card">
+        <div class="emoji">⭐</div>
+        <h3 data-en="Serve and collect" data-tr="Teslim et, koleksiyonu tamamla"></h3>
+        <p data-en="Fill the right cup, serve the order and unlock new fruits, recipes and worlds."
+           data-tr="Doğru kabı doldur, siparişi teslim et; yeni meyveler, tarifler ve dünyalar aç."></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Screenshots" data-tr="Ekran görüntüleri"></h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- Trailer: paste the YouTube video id into data-youtube (e.g. data-youtube="dQw4w9WgXcQ") and the section appears. -->
+  <section id="trailer" data-youtube-en="" data-youtube-tr="" hidden>
+    <h2 data-en="Trailer" data-tr="Tanıtım videosu"></h2>
+    <div class="video"><iframe id="trailer-frame" title="Forest to Frozen trailer" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  </section>
+
+  <section>
+    <h2 data-en="Features" data-tr="Özellikler"></h2>
+    <ul class="features">
+      <li data-en="🎮 60 levels, then endless play" data-tr="🎮 60 bölüm, ardından sonsuz oyun"></li>
+      <li data-en="🍓 17 fruits and 40 recipes, a 57-medal collection" data-tr="🍓 17 meyve, 40 tarif, 57 madalyalık koleksiyon"></li>
+      <li data-en="🌲 4 worlds: forest, autumn, snowy forest, glacier" data-tr="🌲 4 dünya: orman, sonbahar, karlı orman, buzul"></li>
+      <li data-en="👆 Easy one-finger controls" data-tr="👆 Tek parmakla kolay kontrol"></li>
+      <li data-en="🚫 No forced ads: only optional rewarded ads" data-tr="🚫 Zorunlu reklam yok: sadece isteğe bağlı ödüllü reklam"></li>
+      <li data-en="📶 Plays offline" data-tr="📶 İnternetsiz oynanır"></li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.sabisay.foresttofrozen" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .6.6 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.2 2.1C4.6 1.8 4 2.2 4 2.8z"/></svg>
+      <span data-en="Get it on Google Play" data-tr="Google Play'den indir"></span>
+    </a>
+    <p class="privacy-note">
+      <span data-en="Kid-friendly: no account, no personal data collected by us, only G-rated optional ads."
+            data-tr="Çocuklara uygun: hesap yok, bizim topladığımız kişisel veri yok, sadece G dereceli isteğe bağlı reklam."></span>
+    </p>
+    <a class="secondary" href="privacypolicy/">
+      <span data-en="🔒 Privacy Policy" data-tr="🔒 Gizlilik Politikası"></span>
+    </a>
+  </div>
+
+  <footer>
+    <div class="row">
+      <span>© 2026 Forest to Frozen</span>
+      <span>
+        <a href="privacypolicy/" data-en="Privacy Policy" data-tr="Gizlilik Politikası"></a>
+        &nbsp;·&nbsp;
+        <a href="mailto:senturksabriyenur@gmail.com" data-en="Contact" data-tr="İletişim"></a>
+      </span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var KEY = "ftf-lang";
+    var shotsEn = ["01", "02", "03", "04", "05", "06", "07", "08"];
+
+    function stored() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function remember(lang) {
+      try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode: fine */ }
+    }
+
+    function apply(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-en]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + lang) || el.getAttribute("data-en");
+      });
+      document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+      });
+      document.querySelectorAll("[data-shot]").forEach(function (img) {
+        img.src = "img/" + lang + "_" + img.getAttribute("data-shot") + ".jpg";
+      });
+      var gallery = document.getElementById("gallery");
+      gallery.innerHTML = "";
+      shotsEn.forEach(function (n) {
+        var img = document.createElement("img");
+        img.src = "img/" + lang + "_" + n + ".jpg";
+        img.alt = "Forest to Frozen screenshot " + n;
+        img.loading = "lazy";
+        gallery.appendChild(img);
+      });
+      var trailer = document.getElementById("trailer");
+      var id = trailer.getAttribute("data-youtube-" + lang) || trailer.getAttribute("data-youtube-en");
+      trailer.hidden = !id;
+      if (id) document.getElementById("trailer-frame").src = "https://www.youtube-nocookie.com/embed/" + id;
+      var play = document.getElementById("play-link");
+      play.href = "https://play.google.com/store/apps/details?id=com.sabisay.foresttofrozen&hl=" + lang;
+    }
+
+    var initial = stored() || ((navigator.language || "en").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+    apply(initial);
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = b.getAttribute("data-set-lang");
+        remember(lang);
+        apply(lang);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
